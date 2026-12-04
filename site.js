@@ -20,4 +20,19 @@
       if (scrollY < innerHeight * 1.5) hero.style.setProperty('--p', Math.min(scrollY, 600));
     }, { passive: true });
   }
+
+  // Inscription : on reste sur notre page pour remercier. Sans JavaScript, l'envoi classique vers Brevo reste possible.
+  const form = document.querySelector('.card form');
+  if (form) form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = form.querySelector('button'), error = form.querySelector('.error');
+    button.disabled = true; error.hidden = true;
+    try {
+      const reply = await fetch(form.action + '?isAjax=1', { method: 'POST', body: new FormData(form) });
+      if (!reply.ok || !(await reply.json()).success) throw new Error('refus');
+      document.querySelectorAll('.card > :not(img):not(.thanks)').forEach(el => { el.hidden = true; });
+      const thanks = document.querySelector('.thanks');
+      thanks.hidden = false; thanks.focus();
+    } catch { error.hidden = false; button.disabled = false; }
+  });
 })();
