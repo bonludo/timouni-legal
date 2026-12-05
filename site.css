@@ -105,6 +105,50 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
+/* Précisions : différence, habitants, sept lieux, façons de lire, légendes. */
+.different,.crew,.places{padding:clamp(56px,8vw,104px) 0;border-top:3px solid var(--navy)}
+.different dl{margin:32px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}
+.different dt{font:600 22px/1.2 Fredoka,sans-serif;margin-bottom:6px}
+.different dd{margin:0;max-width:30em}
+.crew{background:#cdeef0}
+.crew .wrap,.places .wrap{text-align:center}
+.crew h2,.places h2{background-position:center bottom}
+.crew .lead,.places .lead{margin:14px auto 0}
+.crew ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 18px}
+.crew span{display:flex;height:230px;align-items:flex-end;justify-content:center;margin-bottom:10px}
+.crew img{max-height:100%;width:auto;object-fit:contain;filter:drop-shadow(0 8px 8px #0b1f3b40)}
+.crew .krik img,.crew .manna img{max-height:62%}.crew .silo img{max-height:75%}
+.crew img{max-width:100%}
+.crew li p{font-size:15px;line-height:1.45;margin-top:4px}
+.places{background:var(--cream)}
+.map{position:relative;max-width:900px;margin:32px auto;border:3px solid var(--navy);border-radius:28px;overflow:hidden;box-shadow:0 26px 40px -18px #04122a99}
+.map img{width:100%;height:auto}
+.map b,.places li::before{display:grid;place-items:center;width:38px;height:38px;border:3px solid var(--navy);border-radius:50%;background:var(--sun);color:var(--navy);font:700 19px/1 Fredoka,sans-serif}
+.map b{position:absolute;transform:translate(-50%,-50%)}
+.places ol{list-style:none;counter-reset:lieu;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:24px 32px;text-align:left}
+.places li{counter-increment:lieu;flex:0 1 255px;display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:12px;align-content:start}
+.places li::before{content:counter(lieu);grid-row:span 2}
+.places li h3{font-size:18px}.places li p{font-size:15px;line-height:1.45}
+.ways{grid-column:1/-1;order:3;margin-top:24px;text-align:center}
+.ways>h3{font-size:clamp(22px,3vw,30px)}
+.ways ul{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ways li{padding:18px;border:3px solid var(--navy);border-radius:24px;background:#fffdf5}
+.ways .art{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:4px;height:200px;margin-bottom:12px;border-radius:16px;background:#cdeef0;overflow:hidden}
+.ways .art img[src*=mascotte]{border-radius:50%;max-height:80%;align-self:center}
+.ways .art img{max-height:92%;width:auto;min-width:0;object-fit:contain}
+.ways svg{position:absolute;top:10px;right:10px;width:52px;height:52px;padding:10px;border:3px solid var(--navy);border-radius:50%;background:var(--sun);fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ways h4{margin:0 0 4px;font:600 22px Fredoka,sans-serif}.ways p{font-size:16px;line-height:1.5}
+.phones .phone{overflow:visible;position:relative;margin-bottom:56px}
+.phone figcaption{position:absolute;top:calc(100% + 16px);left:50%;translate:-50% 0;width:max-content;max-width:100%;padding:4px 14px;border:2px solid var(--navy);border-radius:18px;background:#fff;color:var(--navy);font:800 14px/1.35 Nunito,sans-serif;text-align:center}
+.phone img{display:block}
+@media(max-width:860px){.crew ul{grid-template-columns:repeat(3,minmax(0,1fr))}.different dl,.ways ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+  .crew ul{grid-template-columns:repeat(2,minmax(0,1fr))}.crew span{height:180px}
+  .map{border-radius:18px}.map b{width:26px;height:26px;border-width:2px;font-size:14px}
+  .places li{flex-basis:100%}
+  .stop .phones{padding-bottom:72px}.phone figcaption{max-width:112%}
+}
+
 /* Page d'inscription */
 .signup{min-height:100svh;display:flex;flex-direction:column;background:#0f6f8f}
 .signup header{justify-content:space-between}
@@ -124,3 +168,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
 .card .thanks .btn{line-height:1.2;color:#fff}
 .card .error{color:#8f3306;font-weight:800}
 .card>.btn{width:100%;line-height:1.2;color:#fff}
+
+
+/* Tailles des enfants : selon l'age et la posture (Lou 6 ans plus petite qu'Anjali 9 ans). */
+.crew .abel img{max-height:98%}.crew .anjali img{max-height:90%}.crew .lou img{max-height:72%}
+.crew .salome img{max-height:80%}.crew .ana img{max-height:78%}.crew .noemie img{max-height:62%}
+.crew .sami img{width:130%;max-width:230px;max-height:none;height:auto;flex:none}
+@media(max-width:640px){.crew .sami img{width:115%}}
