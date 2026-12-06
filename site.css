@@ -177,7 +177,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
 .aid{grid-column:1/-1;order:4;width:100%;max-width:720px;margin:28px auto 0;border:3px solid var(--navy);border-radius:24px;background:#fffdf5}
 .aid summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:14px 26px;cursor:pointer;list-style:none;border-radius:21px}.aid summary::-webkit-details-marker{display:none}
 .aid summary::after{content:"";flex:none;width:10px;height:10px;margin-right:4px;border:solid var(--navy);border-width:0 3px 3px 0;rotate:45deg;translate:0 -3px}.aid[open] summary::after{rotate:225deg;translate:0 3px}
-.aid-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:28px;align-items:center;padding:0 26px 22px}
+.aid-in{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:center;padding:0 26px 22px}
 .aid h3{margin:0;font-size:clamp(20px,2.4vw,26px)}.aid .lead{margin:0;font-size:16px;line-height:1.5}.aid ul{list-style:none;margin:14px 0 0;padding:0}.aid li+li{margin-top:10px}.aid h4{margin:0;font:600 17px Fredoka,sans-serif}.aid li p{margin:0;font-size:15px;line-height:1.45}
 .aid .zoom{margin:0}.aid .zoom img{display:block;width:100%;height:auto;border:3px solid var(--navy);border-radius:16px}
 @media(max-width:640px){.aid summary{padding:12px 18px}.aid-in{grid-template-columns:minmax(0,1fr);padding:0 18px 18px;gap:18px}}
@@ -186,3 +186,14 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
 .phone figcaption{position:absolute;top:calc(100% + 16px);left:50%;translate:-50% 0;width:max-content;max-width:100%;padding:4px 14px;border:2px solid var(--navy);border-radius:18px;background:#fff;color:var(--navy);font:800 14px/1.35 Nunito,sans-serif;text-align:center}
 @media(max-width:860px){.stop .phones:has(figcaption){padding-bottom:72px}.phone figcaption{max-width:112%}}
 .aid p{padding:0}
+/* Habitants : deux pages de cinq, changement par fondu. */
+.crew .pages{display:grid;margin-top:36px}.crew .pages ul{grid-area:1/1;margin:0}
+.crew .pages .page:not(.on){opacity:0;visibility:hidden;pointer-events:none}
+.crew .pages .page{transition:opacity .45s ease,visibility .45s}
+.crew .dots{display:flex;justify-content:center;gap:4px;margin-top:20px}
+.crew .dots button{width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.crew .dots button::before{content:"";display:block;width:14px;height:14px;margin:auto;border:3px solid var(--navy);border-radius:50%;background:#fff;transition:background .3s,transform .3s}
+.crew .dots button.on::before{background:var(--navy);transform:scale(1.2)}
+@media(prefers-reduced-motion:reduce){.crew .pages .page{transition:none}}
+.aid .phone{width:260px;max-width:100%;margin:0 auto;border-width:6px;border-radius:30px}.aid .phone img{width:100%;height:auto;border-radius:23px}
+@media(max-width:640px){.aid .phone{width:min(260px,76%)}}

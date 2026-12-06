@@ -8,10 +8,30 @@
     for (const [attr, name] of [['src', 'src'], ['alt', 'alt'], ['href', 'href'], ['action', 'action'], ['value', 'value']]) {
       document.querySelectorAll(`[data-${name}-fr]`).forEach(el => el.setAttribute(attr, el.dataset[name + key]));
     }
+    document.querySelectorAll('[data-aria-label-fr]').forEach(el => el.setAttribute('aria-label', el.dataset['ariaLabel' + key]));
     document.querySelectorAll('[data-language]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.language === language)));
   }
   document.querySelectorAll('[data-language]').forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.language)));
   if (new URLSearchParams(location.search).get('lang') === 'en') setLanguage('en');
+
+  // Habitants : deux pages de cinq, points en bas, glisser du doigt.
+  const crew = document.querySelector('.crew .pages');
+  if (crew) {
+    const pages = [...crew.children], dots = [...document.querySelectorAll('.crew .dots button')];
+    const show = n => {
+      pages.forEach((p, i) => { p.classList.toggle('on', i === n); p.inert = i !== n; });
+      dots.forEach((d, i) => { d.classList.toggle('on', i === n); d.setAttribute('aria-pressed', String(i === n)); });
+    };
+    dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
+    let x0 = null;
+    crew.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    crew.addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) show(dx < 0 ? 1 : 0);
+    }, { passive: true });
+    show(0);
+  }
 
   // Parallaxe du haut de page : le paysage descend un peu, les enfants montent.
   const hero = document.querySelector('.hero');
